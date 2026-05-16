@@ -1,19 +1,5 @@
-"use client";
-
 import { useState, useRef, useCallback } from "react";
-import type { ScanResult } from "@/lib/gemini";
-
-async function analyzeSkinImage(
-  base64Image: string,
-  language: string
-): Promise<ScanResult> {
-  const res = await fetch("/api/analyze", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ base64Image, language }),
-  });
-  return res.json();
-}
+import { analyzeSkinImage, ScanResult } from "@/lib/gemini";
 
 export type ScanState = "idle" | "capturing" | "analyzing" | "done" | "error";
 
@@ -51,8 +37,7 @@ export function useScanner(language: string = "English") {
   }, [language]);
 
   async function captureFromCamera(base64Image: string) {
-    setState("capturing");
-    setCapturedImage(`data:image/jpeg;base64,${base64Image}`);
+    setCapturedImage(base64Image);
     await analyzeImage(base64Image);
   }
 
