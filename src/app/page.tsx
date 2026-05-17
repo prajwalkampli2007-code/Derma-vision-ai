@@ -1,213 +1,125 @@
 "use client";
-
 import { motion } from "framer-motion";
 import Link from "next/link";
+import LandingHero from "@/components/LandingHero";
 
 const features = [
-  {
-    icon: "🔬",
-    title: "AI Skin Analysis",
-    desc: "Advanced Gemini AI analyzes skin conditions with preliminary insights.",
-  },
-  {
-    icon: "🌐",
-    title: "9 Languages",
-    desc: "Full multilingual support including Hindi, Tamil, Kannada and more.",
-  },
-  {
-    icon: "📊",
-    title: "Scan History",
-    desc: "Track your skin health journey with detailed scan timelines.",
-  },
-  {
-    icon: "🏥",
-    title: "Nearby Hospitals",
-    desc: "Find dermatologists and hospitals near you instantly.",
-  },
-  {
-    icon: "🎙️",
-    title: "Voice Input",
-    desc: "Describe symptoms by voice for hands-free experience.",
-  },
-  {
-    icon: "🔔",
-    title: "Emergency Alerts",
-    desc: "Get instant alerts when severe conditions are detected.",
-  },
+  { icon: "🔬", title: "AI Skin Analysis", desc: "Gemini 1.5 Flash analyzes your skin with preliminary insights in seconds." },
+  { icon: "🌐", title: "9 Languages", desc: "English, Hindi, Kannada, Tamil, Telugu, Malayalam, Spanish, French, Arabic." },
+  { icon: "📊", title: "Scan History", desc: "Track your skin health journey with a detailed timeline dashboard." },
+  { icon: "🏥", title: "Nearby Hospitals", desc: "Find dermatologists near you using free OpenStreetMap." },
+  { icon: "🎙️", title: "Voice Input", desc: "Describe your symptoms hands-free with Web Speech API." },
+  { icon: "🛡️", title: "Always Safe", desc: "Every result includes a medical disclaimer. We never diagnose." },
+];
+
+const conditions = [
+  "Acne", "Eczema", "Psoriasis", "Rosacea", "Rash", "Fungal Infection", "Allergic Reaction", 
+  "Dry Skin", "Vitiligo", "Melasma", "Hives", "Contact Dermatitis", "Ringworm", 
+  "Cold Sores", "Impetigo", "Scabies", "Shingles", "Chickenpox", "Warts", 
+  "Skin Tags", "Moles", "Dandruff", "Hair Loss", "Stretch Marks", "Cellulite", 
+  "Dark Spots", "Dark Circles", "Blackheads", "Whiteheads", "Large Pores", 
+  "Oily Skin", "Sensitive Skin", "Combination Skin", "Athlete's Foot", "Jock Itch", 
+  "Cradle Cap", "Diaper Rash", "Sunburn", "Heat Rash", "Prickly Heat", 
+  "Lichen Planus", "Pityriasis Rosea", "Seborrheic Dermatitis", "Atopic Dermatitis", 
+  "Nummular Eczema", "Dyshidrotic Eczema", "Plaque Psoriasis", "Guttate Psoriasis", 
+  "Inverse Psoriasis", "Pustular Psoriasis", "Erythrodermic Psoriasis", "Acne Vulgaris", 
+  "Acne Rosacea", "Cystic Acne", "Hormonal Acne", "Baby Acne", "Perioral Dermatitis", 
+  "Folliculitis", "Boils", "Carbuncles", "Cellulitis", "Erysipelas", "Abscess", 
+  "Pilonidal Cyst", "Hidradenitis Suppurativa", "Pemphigus Vulgaris", "Bullous Pemphigoid", 
+  "Dermatitis Herpetiformis", "Linear IgA Disease", "Epidermolysis Bullosa", "Porphyria", 
+  "Xerosis", "Ichthyosis", "Keratosis Pilaris", "Actinic Keratosis", "Seborrheic Keratosis", 
+  "Warts (Common)", "Warts (Plantar)", "Warts (Flat)", "Warts (Genital)", "Molluscum Contagiosum"
 ];
 
 export default function LandingPage() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#0a0f1e] text-white">
-      {/* Animated background blobs */}
-      <motion.div
-        className="pointer-events-none fixed inset-0"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1 }}
-        aria-hidden
-      >
-        <motion.div
-          className="absolute left-1/4 top-20 h-96 w-96 rounded-full bg-[#00d4ff]/10 blur-3xl"
-          animate={{ scale: [1, 1.08, 1], opacity: [0.5, 0.8, 0.5] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute bottom-20 right-1/4 h-96 w-96 rounded-full bg-[#7c3aed]/10 blur-3xl"
-          animate={{ scale: [1, 1.1, 1], opacity: [0.4, 0.75, 0.4] }}
-          transition={{
-            duration: 6,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 1,
-          }}
-        />
-        {Array.from({ length: 24 }, (_, i) => (
-          <span
-            key={i}
-            className="particle"
-            style={
-              {
-                left: `${(i * 13 + 7) % 98}%`,
-                top: `${(i * 19 + 11) % 95}%`,
-                width: 2 + (i % 4),
-                height: 2 + (i % 4),
-                "--delay": `${((i * 0.43) % 6).toFixed(2)}s`,
-                "--duration": `${5 + (i % 7)}s`,
-              } as React.CSSProperties
-            }
-          />
-        ))}
-      </motion.div>
+    <main className="min-h-screen bg-[#0a0f1e] text-white overflow-hidden">
+      <div className="fixed inset-0 pointer-events-none overflow-hidden">
+        <div className="absolute top-0 left-1/3 w-[500px] h-[500px] bg-cyan-500/8 rounded-full blur-3xl" style={{ animation: "float 8s ease-in-out infinite" }} />
+        <div className="absolute bottom-0 right-1/3 w-[500px] h-[500px] bg-purple-600/8 rounded-full blur-3xl" style={{ animation: "float 10s ease-in-out infinite reverse" }} />
+      </div>
 
-      {/* Navbar */}
-      <nav className="relative z-10 flex items-center justify-between border-b border-white/10 px-4 py-4 sm:px-6">
-        <span className="gradient-text text-lg font-bold sm:text-xl">
-          DermaVision AI
-        </span>
-        <motion.div
-          className="flex items-center gap-2 sm:gap-4"
-          initial={{ opacity: 0, x: 12 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-        >
-          <Link
-            href="/login"
-            className="px-3 py-2 text-sm text-[#00d4ff] transition hover:text-white sm:px-4"
-          >
-            Login
-          </Link>
-          <Link
-            href="/signup"
-            className="rounded-full bg-[#00d4ff] px-3 py-2 text-sm font-medium text-[#0a0f1e] transition hover:bg-[#33ddff] sm:px-4"
-          >
-            Get Started
-          </Link>
+      <motion.nav initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className="relative z-10 flex justify-between items-center px-6 md:px-12 py-5 border-b border-white/5">
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 rounded-full gradient-bg flex items-center justify-center text-sm">🔬</div>
+          <span className="text-xl font-black gradient-text">DermaVision AI</span>
+        </div>
+        <div className="flex gap-3">
+          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
+            <Link href="/login" className="px-5 py-2 text-sm text-gray-300 hover:text-white border border-white/10 hover:border-cyan-400/50 rounded-full transition-all duration-200">Login</Link>
+          </motion.div>
+          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
+            <Link href="/signup" className="px-5 py-2 text-sm gradient-bg rounded-full font-semibold hover:opacity-90 transition-all duration-200 neon-glow">Get Started</Link>
+          </motion.div>
+        </div>
+      </motion.nav>
+
+      <LandingHero />
+
+      <section id="features" className="relative z-10 px-6 md:px-12 py-20 max-w-6xl mx-auto">
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }} 
+          whileInView={{ opacity: 1, y: 0 }} 
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="text-center mb-12">
+          <h2 className="text-3xl md:text-5xl font-black mb-4">Everything You Need</h2>
+          <p className="text-gray-400">Built for reliability, designed for impact</p>
         </motion.div>
-      </nav>
-
-      {/* Hero */}
-      <section className="relative z-10 flex flex-col items-center justify-center px-4 py-16 text-center sm:px-6 sm:py-24">
-        <motion.div
-          className="glass hero-glass max-w-3xl rounded-3xl px-6 py-10 sm:px-10 sm:py-12"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <div className="mb-6 inline-block rounded-full border border-[#00d4ff]/30 bg-[#00d4ff]/10 px-4 py-1 text-xs text-[#00d4ff]">
-            Powered by Gemini AI
-          </div>
-          <h1 className="mb-6 text-4xl font-black leading-tight md:text-7xl">
-            AI-Powered
-            <br />
-            <span className="gradient-text">Skin Analysis</span>
-          </h1>
-          <p className="mx-auto mb-10 max-w-xl text-base text-gray-400 sm:text-lg">
-            Preliminary skin condition detection powered by Gemini AI. Always
-            consult a medical professional.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link
-              href="/signup"
-              className="rounded-full bg-gradient-to-r from-[#00d4ff] to-[#7c3aed] px-8 py-3 font-semibold transition hover:scale-105"
-            >
-              Start Free Scan
-            </Link>
-            <Link
-              href="#features"
-              className="rounded-full border border-white/20 px-8 py-3 transition hover:border-[#00d4ff]"
-            >
-              Learn More
-            </Link>
-          </div>
-        </motion.div>
-      </section>
-
-      {/* Features */}
-      <section
-        id="features"
-        className="relative z-10 mx-auto max-w-6xl px-4 py-16 sm:px-6"
-      >
-        <motion.h2
-          className="mb-12 text-center text-2xl font-bold sm:text-3xl"
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          Why <span className="gradient-text">DermaVision AI</span>
-        </motion.h2>
-        <motion.div
-          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-60px" }}
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.1 } },
-          }}
-        >
-          {features.map((f) => (
-            <motion.div
-              key={f.title}
-              variants={{
-                hidden: { opacity: 0, y: 20 },
-                visible: { opacity: 1, y: 0 },
-              }}
-              transition={{ duration: 0.45 }}
-              className="glass neon-glow rounded-2xl p-6 transition"
-            >
-              <motion.div
-                className="mb-3 text-3xl"
-                whileHover={{ scale: 1.1 }}
-                transition={{ type: "spring", stiffness: 400 }}
-              >
-                {f.icon}
-              </motion.div>
-              <h3 className="mb-2 text-lg font-semibold">{f.title}</h3>
-              <p className="text-sm text-gray-400">{f.desc}</p>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {features.map((f, i) => (
+            <motion.div 
+              key={i} 
+              initial={{ opacity: 0, y: 40, scale: 0.9 }} 
+              whileInView={{ opacity: 1, y: 0, scale: 1 }} 
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ delay: i * 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ y: -8, scale: 1.02 }}
+              className="glass p-6 hover:border-cyan-400/20 border border-white/5 transition-all duration-300 group cursor-default">
+              <motion.div 
+                animate={{ y: [0, -5, 0] }} 
+                transition={{ duration: 3, repeat: Infinity, repeatDelay: i * 0.5, ease: "easeInOut" }}
+                className="text-3xl mb-4">{f.icon}</motion.div>
+              <h3 className="text-lg font-bold mb-2 group-hover:text-cyan-400 transition-colors">{f.title}</h3>
+              <p className="text-gray-400 text-sm leading-relaxed">{f.desc}</p>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
       </section>
 
-      {/* Footer */}
-      <footer className="relative z-10 border-t border-white/10 py-8 text-center text-sm text-gray-500">
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+      <section className="relative z-10 px-6 py-16 max-w-4xl mx-auto text-center">
+        <motion.h2 
+          initial={{ opacity: 0, y: 20 }} 
+          whileInView={{ opacity: 1, y: 0 }} 
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <p>
-            Not a medical diagnosis tool. Always consult a qualified
-            dermatologist.
-          </p>
-          <p className="mt-2">
-            © {new Date().getFullYear()} DermaVision AI. All rights reserved.
-          </p>
-        </motion.div>
-      </footer>
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="text-2xl font-bold mb-8">Supported Conditions</motion.h2>
+        <div className="flex flex-wrap gap-3 justify-center">
+          {conditions.map((c, i) => (
+            <motion.span 
+              key={i} 
+              initial={{ opacity: 0, scale: 0.5, rotate: -5 }} 
+              whileInView={{ opacity: 1, scale: 1, rotate: 0 }} 
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.06, duration: 0.5, ease: [0.34, 1.56, 0.64, 1] }}
+              whileHover={{ scale: 1.1, y: -3 }}
+              className="px-4 py-2 glass border border-white/10 rounded-full text-sm text-gray-300 hover:border-cyan-400/40 hover:text-cyan-400 transition-all cursor-default">
+              {c}
+            </motion.span>
+          ))}
+        </div>
+      </section>
+
+      <motion.footer 
+        initial={{ opacity: 0 }} 
+        whileInView={{ opacity: 1 }} 
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+        className="relative z-10 border-t border-white/5 text-center py-10 px-6">
+        <div className="text-xl font-black gradient-text mb-2">DermaVision AI</div>
+        <p className="text-gray-500 text-sm max-w-lg mx-auto">This application provides preliminary AI-powered skin analysis only and is not a substitute for professional medical diagnosis.</p>
+        <p className="text-gray-600 text-xs mt-4">© 2025 DermaVision AI. All rights reserved.</p>
+      </motion.footer>
     </main>
   );
 }
